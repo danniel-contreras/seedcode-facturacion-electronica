@@ -91,7 +91,7 @@ export interface FSVE_FSE {
 export interface SVFE_FSE_Firmado extends FSVE_FSE {
   respuestaMH: ResponseMHSuccess;
   firmaElectronica: string;
-  selloRecepcion: string | null;
+  selloRecibido: string | null;
 }
 
 export interface SVFE_FSE_SEND {

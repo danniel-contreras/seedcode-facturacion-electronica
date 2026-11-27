@@ -354,7 +354,7 @@ export const process_svccfe = async (
             ...credito_fiscal.dteJson,
             respuestaMH: response,
             firmaElectronica: firma.data.body,
-            selloRecepcion: response.selloRecibido,
+            selloRecibido: response.selloRecibido,
           },
           credito_fiscal,
         };

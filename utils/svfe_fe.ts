@@ -265,7 +265,7 @@ export const process_svfe = async (
             ...factura.dteJson,
             respuestaMH: response,
             firmaElectronica: firma.data.body,
-            selloRecepcion: response.selloRecibido,
+            selloRecibido: response.selloRecibido,
           },
           factura,
         };

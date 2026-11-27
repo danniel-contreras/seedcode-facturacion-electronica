@@ -59,7 +59,7 @@ export interface SVFE_InvalidacionDebito_SEND {
 export interface SVFE_Invalidacion_Firmado extends SVFE_Invalidacion {
   respuestaMH: ResponseMHSuccess;
   firmaElectronica: string;
-  selloRecepcion: string | null;
+  selloRecibido: string | null;
 }
 
 export interface IInvalidationToMH {

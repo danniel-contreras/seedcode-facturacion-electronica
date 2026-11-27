@@ -250,7 +250,7 @@ export const process_svfse = async (
             ...sujeto_excluido_gen.dteJson,
             respuestaMH: response,
             firmaElectronica: firma.data.body,
-            selloRecepcion: response.selloRecibido,
+            selloRecibido: response.selloRecibido,
           },
           sujeto_excluido: sujeto_excluido_gen,
         };

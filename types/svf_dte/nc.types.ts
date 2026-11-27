@@ -88,7 +88,7 @@ export interface SVFE_NC {
 export interface SVFE_NC_Firmado extends SVFE_NC {
   respuestaMH: ResponseMHSuccess;
   firmaElectronica: string;
-  selloRecepcion: string | null;
+  selloRecibido: string | null;
 }
 
 export interface SVFE_NC_SEND {
