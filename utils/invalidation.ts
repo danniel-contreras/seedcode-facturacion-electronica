@@ -9,6 +9,10 @@ import { convertToNull } from "./utils";
 import { firmar_documento } from "./services/svfe.service";
 import { ResponseMHSuccess } from "../types/svf_dte/global";
 import { send_invalidation_to_mh } from "./services/invalidation.service";
+import { generate_uuid } from "./plugins/uuid";
+
+const UUID_PATTERN =
+  /^[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}$/;
 
 /**
  * Esta función genera un objeto SVFE_Invalidacion con los datos proporcionados en el payload.
@@ -42,6 +46,17 @@ export const generate_invalidation = (
     ambiente = "00",
   } = payload;
 
+  // El evento de invalidación es un DTE con identidad propia: su
+  // `codigoGeneracion` debe ser único y distinto del DTE que se anula. Si se
+  // reutiliza el de la venta, el MH responde
+  // "[identificacion.codigoGeneracion] VALORES REPETIDOS".
+  const requested_code = String(payload.codeGeneration ?? "").toUpperCase();
+  const event_code =
+    UUID_PATTERN.test(requested_code) &&
+    requested_code !== String(sale.codigoGeneracion ?? "").toUpperCase()
+      ? requested_code
+      : generate_uuid().toUpperCase();
+
   // La normativa 2.0 cambia la estructura del evento (v2 vs v3): el tipo
   // histórico solo describe la v2, por eso se tipa aquí como la unión.
   return {
@@ -54,7 +69,7 @@ export const generate_invalidation = (
               // Normativa 2.0: evento de invalidación v3.
               version: 3,
               ambiente: ambiente,
-              codigoGeneracion: sale.codigoGeneracion,
+              codigoGeneracion: event_code,
               fecEmi: getElSalvadorDateTime().fecEmi,
               horEmi: getElSalvadorDateTime().horEmi,
               fusion: null,
@@ -62,7 +77,7 @@ export const generate_invalidation = (
           : {
               version: 2,
               ambiente: ambiente,
-              codigoGeneracion: sale.codigoGeneracion,
+              codigoGeneracion: event_code,
               fecAnula: getElSalvadorDateTime().fecEmi,
               horAnula: getElSalvadorDateTime().horEmi,
             },
